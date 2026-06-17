@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111827;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-hover {
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+.card-hover:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+  transform: translateY(-2px);
+}
+
+.category-card {
+  background: #0d1020;
+  border-radius: 8px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  transition: background 200ms;
+}
+.category-card:hover {
+  background: #1a2035;
+}
+
+.btn-amazon {
+  display: block;
+  background: #e83a3a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 10px 16px;
+  border-radius: 4px;
+  text-align: center;
+  transition: background 150ms;
+}
+.btn-amazon:hover {
+  background: #c62828;
+}
+
+.btn-primary {
+  background: #e83a3a;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 14px 28px;
+  border-radius: 4px;
+  display: inline-block;
+  transition: background 150ms;
+}
+.btn-primary:hover {
+  background: #c62828;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #e83a3a;
+  border: 2px solid #e83a3a;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 26px;
+  border-radius: 4px;
+  display: inline-block;
+  transition: background 150ms, color 150ms;
+}
+.btn-secondary:hover {
+  background: #e83a3a;
+  color: #ffffff;
+}
+
+.btn-dark {
+  background: #0d1020;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 12px 28px;
+  border-radius: 4px;
+  display: inline-block;
+  transition: background 150ms;
+}
+.btn-dark:hover {
+  background: #1a2035;
+}
+
+.table-link {
+  background: #e83a3a;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 12px;
+  border-radius: 4px;
+  display: inline-block;
+  transition: background 150ms;
+}
+.table-link:hover {
+  background: #c62828;
+}
+
+.sidebar-link {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  transition: color 150ms;
+}
+.sidebar-link:hover {
+  color: #e83a3a;
+}
+
+.footer-link {
+  display: block;
+  font-size: 14px;
+  color: #a0a8b8;
+  padding: 6px 0;
+  transition: color 150ms;
+}
+.footer-link:hover {
+  color: #e83a3a;
+}
+
+.amazon-text-link {
+  font-size: 14px;
+  font-weight: 700;
+  color: #e83a3a;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid #e83a3a;
+  padding-bottom: 2px;
+  transition: color 150ms;
+}
+.amazon-text-link:hover {
+  color: #c62828;
+}
+
+.nav-link {
+  display: block;
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #e2e8f0;
+  transition: background 150ms;
+}
+.nav-link:hover {
+  background: #2a3555;
+}
+
+.table-row-even { background: #ffffff; }
+.table-row-odd { background: #f8f9fb; }
+.table-row-even:hover, .table-row-odd:hover { background: #f0f4ff; }
+
+@media (max-width: 1024px) {
+  .products-grid { grid-template-columns: repeat(3, 1fr) !important; }
+  .category-grid { grid-template-columns: repeat(3, 1fr) !important; }
+  .guides-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 640px) {
+  .products-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .category-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .guides-grid { grid-template-columns: repeat(1, 1fr) !important; }
+  .product-layout { grid-template-columns: 1fr !important; }
+  .product-card-layout { flex-direction: column !important; }
+  .product-card-layout > div:first-child { width: 100% !important; }
+}
+@media (max-width: 400px) {
+  .products-grid { grid-template-columns: 1fr !important; }
+}
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media (max-width: 1024px) {
+  .sidebar-desktop { display: none !important; }
+}
+@media (max-width: 768px) {
+  .desktop-nav { display: none !important; }
+  .mobile-menu-btn { display: flex !important; }
+}
