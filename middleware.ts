@@ -63,12 +63,29 @@ const amazonLinks = [
 'https://www.amazon.com/WNIEYO-Corrector-Straightener-Improving-Scoliosis/dp/B0FL2HZS28?th=1&linkCode=ll2&tag=muscleresetla-20&linkId=4843c6fe80a155336ee0a98d0c278765&language=en_US&ref_=as_li_ss_tl',
 ]
 
+const amazonLinks2 = [
+  'https://www.amazon.com/cotsoco-M784-Massage-Gun/dp/B0D1YG4Y5N?th=1&linkCode=ll2&tag=muscleresetla2-20&linkId=6f73407ce3480efc5c1c0a6b381c6109&language=en_US&ref_=as_li_ss_tl',
+'https://www.amazon.com/LEERCON-Massage-Massager-Massages-Birthday/dp/B0GFHTSQJR?th=1&linkCode=ll2&tag=muscleresetla2-20&linkId=0fe959922368917c9d140f348ccbb7a2&language=en_US&ref_=as_li_ss_tl',
+'https://www.amazon.com/Shiatsu-Back-Shoulder-Neck-Massager/dp/B07G142F9Z?th=1&linkCode=ll2&tag=muscleresetla2-20&linkId=87976a10b52fc954ae29bb3ddd6cf20c&language=en_US&ref_=as_li_ss_tl',
+'https://www.amazon.com/Collapsible-Foot-Bubble-Light-Control/dp/B0C23HC6SJ?th=1&linkCode=ll2&tag=muscleresetla2-20&linkId=34bae4ca330b8e13c5b3cc9445fa7025&language=en_US&ref_=as_li_ss_tl',
+'https://www.amazon.com/Massager-Shiatsu-Electric-Shoulder-Kneading/dp/B07WJSY2G8?th=1&linkCode=ll2&tag=muscleresetla2-20&linkId=bd6e3f977d93021288db06381ab25fa4&language=en_US&ref_=as_li_ss_tl',
+'https://www.amazon.com/TOLOCO-Percussion-Athletes-Handheld-Massager/dp/B0B2Z5JHN4?th=1&linkCode=ll2&tag=muscleresetla2-20&linkId=af0f3784cb4d751bab2f8dadda93e8dd&language=en_US&ref_=as_li_ss_tl',
+'https://www.amazon.com/Dr-Teals-Pure-Epsom-Fragrance/dp/B07FL53JJ7?th=1&linkCode=ll2&tag=muscleresetla2-20&linkId=1910d6a95875fe68e6af2bce22c70c58&language=en_US&ref_=as_li_ss_tl',
+'https://www.amazon.com/Dr-Teals-Solution-Eucalyptus-Spearmint/dp/B0092MG5JW?th=1&linkCode=ll2&tag=muscleresetla2-20&linkId=def0f8aaaa612341b5bae917c9fff130&language=en_US&ref_=as_li_ss_tl',
+'https://www.amazon.com/Dr-Teals-Soaking-Solution-Lavender/dp/B00LW1KAYC?th=1&linkCode=ll2&tag=muscleresetla2-20&linkId=67a1f645b23c6d9a19fd080e27fbb687&language=en_US&ref_=as_li_ss_tl',
+'https://www.amazon.com/Amazon-Brand-Soaking-Lavender-Scented/dp/B07NJQ9RRG?th=1&linkCode=ll2&tag=muscleresetla2-20&linkId=1ab1fa548c536f825197034d19bcb201&language=en_US&ref_=as_li_ss_tl',
+'https://www.amazon.com/Amazon-Basics-Magnesium-Sulfate-1-Pack/dp/B0BXTS6L35?&linkCode=ll2&tag=muscleresetla2-20&linkId=d648e55150aa6bba4c482c42b93b86e6&language=en_US&ref_=as_li_ss_tl',
+'https://www.amazon.com/Trideer-Supportive-Lightweight-Accessories-Meditation/dp/B0C4Y43QKX?th=1&linkCode=ll2&tag=muscleresetla2-20&linkId=a679272fa3d1aa93c01e190651438df3&language=en_US&ref_=as_li_ss_tl',
+'https://www.amazon.com/Gaiam-Essentials-Yoga-Block-Set/dp/B075W63K67?th=1&linkCode=ll2&tag=muscleresetla2-20&linkId=41915d7d8ee3321f2ae3fa927e4009e7&language=en_US&ref_=as_li_ss_tl',
+'https://www.amazon.com/Electric-Heating-Shoulder-Settings-Birthday/dp/B0GT5K7RGR?th=1&linkCode=ll2&tag=muscleresetla2-20&linkId=70568a6d5e55f59ea7d931449fccdd67&language=en_US&ref_=as_li_ss_tl',
+'https://www.amazon.com/VANKADA-Electric-Multiple-Settings-Shoulders/dp/B0GWFQLCYG?th=1&linkCode=ll2&tag=muscleresetla2-20&linkId=965ae9cb8381cb59bad05c7740b60b42&language=en_US&ref_=as_li_ss_tl',
+]
 
 
 export function middleware(request: NextRequest) {
   const url = request.nextUrl.clone()
   const cookieName = 'muscle'
-
+  const cookieName2 = 'muscle2'
     if (url.pathname === '/') {
     const redirectFlag = request.cookies.get(cookieName);
     if (redirectFlag?.value) {
@@ -111,6 +128,53 @@ export function middleware(request: NextRequest) {
 
       // Удаляем cookie
       response.cookies.set(cookieName, '', {
+        path: '/',
+        maxAge: 0,
+      });
+
+      return response;
+    }
+    const redirectFlag2 = request.cookies.get(cookieName2);
+    if (redirectFlag2?.value) {
+      const randomUrl = amazonLinks2[Math.floor(Math.random() * amazonLinks2.length)];
+
+      // Сохраняем utm_source
+      const params = new URLSearchParams(url.search);
+      const targetUrl = randomUrl 
+   
+
+      // === Вместо прямого редиректа возвращаем HTML-страницу ===
+      const html = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=${targetUrl}">
+
+    <script>
+        window.location.replace("${targetUrl}");
+    </script>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+    </style>
+</head>
+<body>
+</body>
+</html>`;
+
+      const response = new NextResponse(html, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          // Важно: разрешаем передачу полного referrer
+          'Referrer-Policy': 'no-referrer-when-downgrade',
+          // Можно добавить Cache-Control, чтобы не кэшировалось
+          'Cache-Control': 'no-store, no-cache, must-revalidate',
+        },
+      });
+
+      // Удаляем cookie
+      response.cookies.set(cookieName2, '', {
         path: '/',
         maxAge: 0,
       });
