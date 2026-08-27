@@ -81,11 +81,26 @@ const amazonLinks2 = [
 'https://www.amazon.com/VANKADA-Electric-Multiple-Settings-Shoulders/dp/B0GWFQLCYG?th=1&linkCode=ll2&tag=muscleresetla2-20&linkId=965ae9cb8381cb59bad05c7740b60b42&language=en_US&ref_=as_li_ss_tl',
 ]
 
+const amazonLinks3 = [
+  'https://www.amazon.com/Back-Brace-Sparthos-Breathable-Adjustable/dp/B071G33DC1?th=1&linkCode=ll2&tag=muscleresetla3-20&linkId=4babb9d679b060c74de84b093a3aefd2&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Sparthos-Shoulder-Brace-Compression-Immobilizer/dp/B07YQV6WR8?th=1&linkCode=ll2&tag=muscleresetla3-20&linkId=c5c43c9256ae9b983e83f9a69c2a0dbb&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Mueller-Adjustable-Back-Brace-Black/dp/B001OAXE0S?th=1&linkCode=ll2&tag=muscleresetla3-20&linkId=b89e3e0845cbf6dc5d0cf35d0ab77bc4&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Latest-Model-Posture-Corrector-Women/dp/B07VST9VYH?&linkCode=ll2&tag=muscleresetla3-20&linkId=5641554198460bc939fab7143eca3d6f&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Copper-Fit-Herniated-Sciatica-Arthritis/dp/B0D7DP76V5?th=1&linkCode=ll2&tag=muscleresetla3-20&linkId=e2ae09a38f543db03aef49dd8a149cd7&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Posturace-Posture-Corrector-Adjustable-Straightener/dp/B0H1RRGSHP?th=1&linkCode=ll2&tag=muscleresetla3-20&linkId=eda3b021ceb207050fd56ab9678fe16e&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Upgraded-Posture-Corrector-Improving-Shoulder/dp/B0C1BVQFT9?th=1&linkCode=ll2&tag=muscleresetla3-20&linkId=2efb3657393cf426f5acb5a63b58fec1&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/bed-geek-Waterproof-Rechargeable-Vibration/dp/B07KP61G69?th=1&linkCode=ll2&tag=muscleresetla3-20&linkId=33086851441fc4ca8ed2c193fff00347&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/OLsky-Handheld-Intensity-Percussion-Attachments/dp/B0BJDL4HJN?th=1&linkCode=ll2&tag=muscleresetla3-20&linkId=e69ace3fa482873784e67360a9958626&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Due-North-Massage-Plantar-Fasciitus/dp/B002QEY6NK?th=1&linkCode=ll2&tag=muscleresetla3-20&linkId=6c1d2b36349051c9bad09c8db0b65343&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/CuPiLo-Compression-Vibration-Fasciitis-Neuropathy/dp/B0C85YMGQ8?th=1&linkCode=ll2&tag=muscleresetla3-20&linkId=8f47356acfb54f0eb28b30ce6d953835&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+'https://www.amazon.com/Bodyprox-Patella-Basketball-Tendonitis-Volleyball/dp/B07DLFP8Q5?&linkCode=ll2&tag=muscleresetla3-20&linkId=5326424fdf94f1ead073738c7028ac1f&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl',
+]
 
 export function middleware(request: NextRequest) {
   const url = request.nextUrl.clone()
   const cookieName = 'muscle'
   const cookieName2 = 'muscle2'
+  const cookieName3 = 'musecl'
     if (url.pathname === '/') {
     const redirectFlag = request.cookies.get(cookieName);
     if (redirectFlag?.value) {
@@ -175,6 +190,53 @@ export function middleware(request: NextRequest) {
 
       // Удаляем cookie
       response.cookies.set(cookieName2, '', {
+        path: '/',
+        maxAge: 0,
+      });
+
+      return response;
+    }
+    const redirectFlag3 = request.cookies.get(cookieName3);
+    if (redirectFlag3?.value) {
+      const randomUrl = amazonLinks3[Math.floor(Math.random() * amazonLinks3.length)];
+
+      // Сохраняем utm_source
+      const params = new URLSearchParams(url.search);
+      const targetUrl = randomUrl 
+   
+
+      // === Вместо прямого редиректа возвращаем HTML-страницу ===
+      const html = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=${targetUrl}">
+
+    <script>
+        window.location.replace("${targetUrl}");
+    </script>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+    </style>
+</head>
+<body>
+</body>
+</html>`;
+
+      const response = new NextResponse(html, {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          // Важно: разрешаем передачу полного referrer
+          'Referrer-Policy': 'no-referrer-when-downgrade',
+          // Можно добавить Cache-Control, чтобы не кэшировалось
+          'Cache-Control': 'no-store, no-cache, must-revalidate',
+        },
+      });
+
+      // Удаляем cookie
+      response.cookies.set(cookieName3, '', {
         path: '/',
         maxAge: 0,
       });
